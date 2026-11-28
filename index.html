@@ -7,11 +7,108 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
 
-  <!-- Yandex Autoplacement 20528951 -->
+  <!--
+    Конфигурация Nginx для корректной работы Вебвизора Яндекс.Метрики:
+    location / {
+        set $frame_options '';
+        if ($http_referer !~ '^https?:\/\/([^\/]+\.)?(yourdomain\.com|webvisor\.com|metri[ck]a\.yandex\.(com|ru|by|com\.tr))\/'){
+            set $frame_options 'SAMEORIGIN';
+        }
+        add_header X-Frame-Options $frame_options;
+    }
+  -->
+
+  <!-- ========================================== -->
+  <!-- 1. БАЗОВЫЙ ЗАГРУЗЧИК РСЯ И АВТОРАЗМЕЩЕНИЕ  -->
+  <!-- ========================================== -->
+  <script>window.yaContextCb = window.yaContextCb || []</script>
   <script src="https://yandex.ru/ads/system/context.js" async></script>
+  <!-- Автоматическое размещение РСЯ (ID страницы: 20528951) -->
   <script data-page-id="20528951" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+
+  <!-- Стили под рекламные контейнеры РСЯ для предотвращения сдвига вёрстки (CLS) -->
+  <style>
+    .ya-ad-slot {
+      width: 100%;
+      max-width: 100%;
+      margin: 30px auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px;
+      box-sizing: border-box;
+      min-height: 120px;
+      overflow: hidden;
+    }
+    .ya-ad-label {
+      font-size: 11px;
+      color: #666;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .ya-feed-ad {
+      grid-column: 1 / -1;
+      min-height: 250px;
+    }
+    .ya-sticky-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(18, 18, 20, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 -4px 15px rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      padding: 6px 0;
+      display: flex;
+      justify-content: center;
+    }
+    .ya-sticky-inner {
+      position: relative;
+      width: 100%;
+      max-width: 728px;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ya-sticky-close {
+      position: absolute;
+      top: -12px;
+      right: 5px;
+      background: #e50914;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      line-height: 1;
+    }
+    @media (max-width: 768px) {
+      .ya-ad-slot {
+        margin: 20px auto;
+        min-height: 90px;
+      }
+      .ya-sticky-inner {
+        min-height: 50px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -48,6 +145,24 @@
       </div>
     </div>
   </section>
+
+  <!-- ========================================== -->
+  <!-- РСЯ БЛОК #1: ГОРИЗОНТАЛЬНЫЙ БАННЕР ПОД ШАПКОЙ -->
+  <!-- ========================================== -->
+  <div class="container">
+    <div class="ya-ad-slot">
+      <div class="ya-ad-label">Реклама</div>
+      <div id="yandex_rtb_R-A-20528951-1"></div>
+      <script>
+        window.yaContextCb.push(() => {
+          Ya.Context.AdvManager.render({
+            "blockId": "R-A-20528951-1",
+            "renderTo": "yandex_rtb_R-A-20528951-1"
+          })
+        })
+      </script>
+    </div>
+  </div>
 
   <main class="container">
 
@@ -93,9 +208,10 @@
       <div class="video-container">
         <div class="video-ratio">
           <iframe
-            src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239140&hd=2&t=13s"
+            src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239140&amp;hd=2&amp;t=13s"
             title="CRECH ENTERTAINMENT - Главный выпуск"
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+            loading="lazy"
             frameborder="0"
             allowfullscreen>
           </iframe>
@@ -117,6 +233,22 @@
       </div>
     </section>
 
+    <!-- ========================================== -->
+    <!-- РСЯ БЛОК #2: БАННЕР ПЕРЕД КАТАЛОГОМ ВИДЕО -->
+    <!-- ========================================== -->
+    <div class="ya-ad-slot">
+      <div class="ya-ad-label">Реклама</div>
+      <div id="yandex_rtb_R-A-20528951-2"></div>
+      <script>
+        window.yaContextCb.push(() => {
+          Ya.Context.AdvManager.render({
+            "blockId": "R-A-20528951-2",
+            "renderTo": "yandex_rtb_R-A-20528951-2"
+          })
+        })
+      </script>
+    </div>
+
     <!-- Каталог видеороликов -->
     <section id="video-catalog" class="section-block">
       <div class="block-header">
@@ -129,9 +261,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239141&hd=2&t=10m7s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239141&amp;hd=2&amp;t=10m7s"
               title="CRECH ENTERTAINMENT - Выпуск 456239141"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -153,9 +286,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239138&hd=2&t=3s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239138&amp;hd=2&amp;t=3s"
               title="CRECH ENTERTAINMENT - Выпуск 456239138"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -177,9 +311,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239137&hd=2&t=12s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239137&amp;hd=2&amp;t=12s"
               title="CRECH ENTERTAINMENT - Выпуск 456239137"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -196,14 +331,31 @@
         </div>
       </article>
 
+      <!-- ========================================== -->
+      <!-- РСЯ БЛОК #3: ВРЕЗКА ВНУТРИ СЕТКИ ВИДЕО -->
+      <!-- ========================================== -->
+      <div class="ya-ad-slot ya-feed-ad">
+        <div class="ya-ad-label">Реклама</div>
+        <div id="yandex_rtb_R-A-20528951-3"></div>
+        <script>
+          window.yaContextCb.push(() => {
+            Ya.Context.AdvManager.render({
+              "blockId": "R-A-20528951-3",
+              "renderTo": "yandex_rtb_R-A-20528951-3"
+            })
+          })
+        </script>
+      </div>
+
       <!-- Видео 4 -->
       <article class="video-block">
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239136&hd=2&t=1m9s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239136&amp;hd=2&amp;t=1m9s"
               title="CRECH ENTERTAINMENT - Выпуск 456239136"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -225,9 +377,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239271&hd=2"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239271&amp;hd=2"
               title="CRECH ENTERTAINMENT - Выпуск 456239271"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -249,9 +402,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239270&hd=2&t=7s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239270&amp;hd=2&amp;t=7s"
               title="CRECH ENTERTAINMENT - Выпуск 456239270"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -273,9 +427,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239269&hd=2&t=3m30s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239269&amp;hd=2&amp;t=3m30s"
               title="CRECH ENTERTAINMENT - Выпуск 456239269"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -292,14 +447,31 @@
         </div>
       </article>
 
+      <!-- ========================================== -->
+      <!-- РСЯ БЛОК #4: ВТОРАЯ ВРЕЗКА В КАТАЛОГЕ -->
+      <!-- ========================================== -->
+      <div class="ya-ad-slot ya-feed-ad">
+        <div class="ya-ad-label">Реклама</div>
+        <div id="yandex_rtb_R-A-20528951-4"></div>
+        <script>
+          window.yaContextCb.push(() => {
+            Ya.Context.AdvManager.render({
+              "blockId": "R-A-20528951-4",
+              "renderTo": "yandex_rtb_R-A-20528951-4"
+            })
+          })
+        </script>
+      </div>
+
       <!-- Видео 8 -->
       <article class="video-block">
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239268&hd=2&t=3m34s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239268&amp;hd=2&amp;t=3m34s"
               title="CRECH ENTERTAINMENT - Выпуск 456239268"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -321,9 +493,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239267&hd=2&t=10s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239267&amp;hd=2&amp;t=10s"
               title="CRECH ENTERTAINMENT - Выпуск 456239267"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -345,9 +518,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239266&hd=2&t=11m56s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239266&amp;hd=2&amp;t=11m56s"
               title="CRECH ENTERTAINMENT - Выпуск 456239266"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -369,9 +543,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239265&hd=2"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239265&amp;hd=2"
               title="CRECH ENTERTAINMENT - Выпуск 456239265"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -393,9 +568,10 @@
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239262&hd=2&t=2m55s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239262&amp;hd=2&amp;t=2m55s"
               title="CRECH ENTERTAINMENT - Выпуск 456239262"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -412,14 +588,15 @@
         </div>
       </article>
 
-      <!-- Видео 13 (Предыдущее VK Видео) -->
+      <!-- Видео 13 -->
       <article class="video-block">
         <div class="video-container">
           <div class="video-ratio">
             <iframe
-              src="https://vkvideo.ru/video_ext.php?oid=-219504800&id=456239236&hd=2&t=2m10s"
+              src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239236&amp;hd=2&amp;t=2m10s"
               title="CRECH ENTERTAINMENT - Выпуск 456239236"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              loading="lazy"
               frameborder="0"
               allowfullscreen>
             </iframe>
@@ -477,11 +654,27 @@
       </div>
     </section>
 
+    <!-- ========================================== -->
+    <!-- РСЯ БЛОК #5: БАННЕР ПЕРЕД КОНТАКТАМИ -->
+    <!-- ========================================== -->
+    <div class="ya-ad-slot">
+      <div class="ya-ad-label">Реклама</div>
+      <div id="yandex_rtb_R-A-20528951-5"></div>
+      <script>
+        window.yaContextCb.push(() => {
+          Ya.Context.AdvManager.render({
+            "blockId": "R-A-20528951-5",
+            "renderTo": "yandex_rtb_R-A-20528951-5"
+          })
+        })
+      </script>
+    </div>
+
     <!-- Блок: Контакты и Сотрудничество -->
     <section id="contacts" class="section-block contacts-block">
       <div class="block-header">
         <span class="eyebrow">Бизнес и связь</span>
-        <h2>Контакты & Реклама</h2>
+        <h2>Контакты &amp; Реклама</h2>
       </div>
       <p class="contacts-desc">
         Открыты к совместным проектам с блогерами, интеграциям брендов, спонсорству выпусков и нестандартным съёмочным предложениям.
@@ -536,8 +729,28 @@
     </div>
   </footer>
 
+  <!-- ========================================== -->
+  <!-- ОПЦИОНАЛЬНО: ПРИКРЕПЛЁННЫЙ БАННЕР ВНИЗУ (STICKY BOTTOM) -->
+  <!-- Раскомментируйте, если требуется прилипающий баннер:
+  <div class="ya-sticky-bottom" id="ya-bottom-banner">
+    <div class="ya-sticky-inner">
+      <button class="ya-sticky-close" onclick="document.getElementById('ya-bottom-banner').style.display='none'">×</button>
+      <div id="yandex_rtb_R-A-20528951-sticky"></div>
+      <script>
+        window.yaContextCb.push(() => {
+          Ya.Context.AdvManager.render({
+            "blockId": "R-A-20528951-sticky",
+            "renderTo": "yandex_rtb_R-A-20528951-sticky"
+          })
+        })
+      </script>
+    </div>
+  </div>
+  -->
+
 </body>
 </html>
+
 
 </html>
 
