@@ -1,5 +1,4 @@
-
-     <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -68,6 +67,16 @@
       opacity: 0.6;
       cursor: not-allowed;
       transform: none;
+    }
+    /* Стили для рекламного блока РСЯ */
+    .rtb-ad-container {
+      margin: 35px auto;
+      text-align: center;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 90px;
     }
   </style>
 </head>
@@ -145,7 +154,7 @@
       </div>
     </section>
 
-    <!-- Блок: Свежий релиз / Главное видео -->
+    <!-- Блок: Свежий релиз / Главное видео (С АВТОЗАПУСКОМ) -->
     <section id="video" class="section-block">
       <div class="block-header">
         <span class="eyebrow red-eyebrow">Премьера выпуска</span>
@@ -154,8 +163,9 @@
 
       <div class="video-container">
         <div class="video-ratio">
+          <!-- autoplay=1: запускает видео автоматически -->
           <iframe
-            src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239140&amp;hd=2&amp;t=13s"
+            src="https://vkvideo.ru/video_ext.php?oid=-219504800&amp;id=456239140&amp;hd=2&amp;t=13s&amp;autoplay=1"
             title="CRECH ENTERTAINMENT - Главный выпуск"
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
             frameborder="0"
@@ -178,6 +188,22 @@
         </div>
       </div>
     </section>
+
+    <!-- ========================================== -->
+    <!-- РЕКЛАМНЫЙ БЛОК РСЯ: R-A-20528951-13       -->
+    <!-- ========================================== -->
+    <div class="rtb-ad-container">
+      <!-- Yandex.RTB R-A-20528951-13 -->
+      <div id="yandex_rtb_R-A-20528951-13"></div>
+      <script>
+      window.yaContextCb.push(() => {
+          Ya.Context.AdvManager.render({
+              "blockId": "R-A-20528951-13",
+              "renderTo": "yandex_rtb_R-A-20528951-13"
+          })
+      })
+      </script>
+    </div>
 
     <!-- Каталог видеороликов -->
     <section id="video-catalog" class="section-block">
