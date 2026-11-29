@@ -33,12 +33,86 @@
     }
   -->
 
-  <!-- Yandex.RTB -->
+  <!-- Yandex.RTB Базовый скрипт -->
   <script>window.yaContextCb=window.yaContextCb||[]</script>
   <script src="https://yandex.ru/ads/system/context.js" async></script>
 
   <!-- Yandex Autoplacement 20528951 -->
   <script data-page-id="20528951" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+
+  <!-- Yandex.RTB R-A-20528951-17 (TopAd - Верхняя прилипающая плашка) -->
+  <script>
+  window.yaContextCb.push(() => {
+      Ya.Context.AdvManager.render({
+          "blockId": "R-A-20528951-17",
+          "type": "topAd"
+      })
+  })
+  </script>
+
+  <!-- Yandex.RTB R-A-20528951-14 (Fullscreen на мобильных) -->
+  <script>
+  window.yaContextCb.push(() => {
+      Ya.Context.AdvManager.render({
+          "blockId": "R-A-20528951-14",
+          "type": "fullscreen",
+          "platform": "touch"
+      })
+  })
+  </script>
+
+  <!-- Yandex.RTB R-A-20528951-16 (FloorAd - Нижняя мобильная шторка) -->
+  <script>
+  window.yaContextCb.push(() => {
+      Ya.Context.AdvManager.render({
+          "blockId": "R-A-20528951-16",
+          "type": "floorAd",
+          "platform": "touch"
+      })
+  })
+  </script>
+
+  <!-- Yandex.RTB R-A-20528951-20 (Overlay на мобильных) -->
+  <script>
+  window.yaContextCb.push(() => {
+      Ya.Context.AdvManager.render({
+          "blockId": "R-A-20528951-20",
+          "type": "overlay",
+          "platform": "touch"
+      })
+  })
+  </script>
+
+  <!-- Yandex.RTB R-A-20528951-19 (Реклама поверх изображений In-Image) -->
+  <script>
+  window.addEventListener("load", () => {
+      const render = (imageId) => {
+          window.yaContextCb.push(() => {
+              Ya.Context.AdvManager.render({
+                  "renderTo": imageId,
+                  "blockId": "R-A-20528951-19",
+                  "type": "inImage"
+              })
+          })
+      }
+      const renderInImage = (images) => {
+          if (!images.length) {
+              return
+          }
+          const image = images.shift()
+          image.id = `yandex_rtb_R-A-20528951-19-${Math.random().toString(16).slice(2)}`
+          if (image.tagName === "IMG" && !image.complete) {
+              image.addEventListener("load", () => {
+                  render(image.id)
+              }, { once: true })
+          } else {
+              render(image.id)
+          }
+          renderInImage(images)
+      }
+      renderInImage(Array.from(document.querySelectorAll("img")))
+  }, { once: true })
+  </script>
 
   <style>
     /* Стили для премиум-кнопки */
@@ -68,7 +142,7 @@
       cursor: not-allowed;
       transform: none;
     }
-    /* Стили для рекламного блока РСЯ */
+    /* Стили для рекламных блоков РСЯ */
     .rtb-ad-container {
       margin: 35px auto;
       text-align: center;
@@ -77,6 +151,11 @@
       justify-content: center;
       align-items: center;
       min-height: 90px;
+    }
+    .rtb-feed-container {
+      margin: 40px auto;
+      width: 100%;
+      max-width: 100%;
     }
   </style>
 </head>
@@ -525,6 +604,23 @@
       </article>
 
     </section>
+
+    <!-- ========================================== -->
+    <!-- РЕКЛАМНЫЙ БЛОК РСЯ: R-A-20528951-18 (ЛЕНТА / FEED) -->
+    <!-- ========================================== -->
+    <div class="rtb-feed-container">
+      <!-- Yandex.RTB R-A-20528951-18 -->
+      <div id="yandex_rtb_R-A-20528951-18"></div>
+      <script>
+      window.yaContextCb.push(() => {
+          Ya.Context.AdvManager.render({
+              "blockId": "R-A-20528951-18",
+              "renderTo": "yandex_rtb_R-A-20528951-18",
+              "type": "feed"
+          })
+      })
+      </script>
+    </div>
 
     <!-- Блок: Форматы контента -->
     <section id="formats" class="section-block">
