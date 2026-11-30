@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+
+  <!-- Content Security Policy: разрешает рекламу Яндекса, плееры VK и Google Fonts -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: yastatic.net *.yandex.net *.adfox.ru *.yandex.ru yandex.ru yandex.com vk.com *.vk.com vk.ru *.vk.ru mc.yandex.ru; frame-src yandexadexchange.net *.yandexadexchange.net yastatic.net *.yandex.ru *.adfox.ru vk.com *.vk.com vk.ru *.vk.ru vkvideo.ru *.vkvideo.ru vk-video.ru *.vk-video.ru; img-src 'self' *.yandex.net *.adfox.ru *.yandex.ru yandex.ru yandex.com data: vk.com *.vk.com vk.ru *.vk.ru userapi.com *.userapi.com vkvideo.ru *.vkvideo.ru; media-src yastatic.net *.yandex.net *.yandex.ru *.adfox.ru yandex.ru yandex.com blob: data: vk.com *.vk.com vk.ru *.vk.ru; script-src 'self' 'unsafe-inline' 'unsafe-eval' yastatic.net *.yandex.ru *.adfox.ru yandex.ru yandex.com verify.yandex.ru mc.yandex.ru vk.com *.vk.com vk.ru *.vk.ru top-fwz1.mail.ru; style-src 'self' 'unsafe-inline' 'unsafe-eval' yastatic.net *.adfox.ru fonts.googleapis.com vk.com *.vk.com; font-src 'self' yastatic.net data: fonts.gstatic.com;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CRECH ENTERTAINMENT | Официальный медиа-проект</title>
 
@@ -33,12 +36,86 @@
     }
   -->
 
-  <!-- Yandex.RTB -->
+  <!-- Yandex.RTB Базовый скрипт -->
   <script>window.yaContextCb=window.yaContextCb||[]</script>
   <script src="https://yandex.ru/ads/system/context.js" async></script>
 
   <!-- Yandex Autoplacement 20528951 -->
   <script data-page-id="20528951" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+
+  <!-- Yandex.RTB R-A-20528951-17 (TopAd - Верхняя прилипающая плашка) -->
+  <script>
+  window.yaContextCb.push(() => {
+      Ya.Context.AdvManager.render({
+          "blockId": "R-A-20528951-17",
+          "type": "topAd"
+      })
+  })
+  </script>
+
+  <!-- Yandex.RTB R-A-20528951-14 (Fullscreen на мобильных) -->
+  <script>
+  window.yaContextCb.push(() => {
+      Ya.Context.AdvManager.render({
+          "blockId": "R-A-20528951-14",
+          "type": "fullscreen",
+          "platform": "touch"
+      })
+  })
+  </script>
+
+  <!-- Yandex.RTB R-A-20528951-16 (FloorAd - Нижняя мобильная шторка) -->
+  <script>
+  window.yaContextCb.push(() => {
+      Ya.Context.AdvManager.render({
+          "blockId": "R-A-20528951-16",
+          "type": "floorAd",
+          "platform": "touch"
+      })
+  })
+  </script>
+
+  <!-- Yandex.RTB R-A-20528951-20 (Overlay на мобильных) -->
+  <script>
+  window.yaContextCb.push(() => {
+      Ya.Context.AdvManager.render({
+          "blockId": "R-A-20528951-20",
+          "type": "overlay",
+          "platform": "touch"
+      })
+  })
+  </script>
+
+  <!-- Yandex.RTB R-A-20528951-19 (Реклама поверх изображений In-Image) -->
+  <script>
+  window.addEventListener("load", () => {
+      const render = (imageId) => {
+          window.yaContextCb.push(() => {
+              Ya.Context.AdvManager.render({
+                  "renderTo": imageId,
+                  "blockId": "R-A-20528951-19",
+                  "type": "inImage"
+              })
+          })
+      }
+      const renderInImage = (images) => {
+          if (!images.length) {
+              return
+          }
+          const image = images.shift()
+          image.id = `yandex_rtb_R-A-20528951-19-${Math.random().toString(16).slice(2)}`
+          if (image.tagName === "IMG" && !image.complete) {
+              image.addEventListener("load", () => {
+                  render(image.id)
+              }, { once: true })
+          } else {
+              render(image.id)
+          }
+          renderInImage(images)
+      }
+      renderInImage(Array.from(document.querySelectorAll("img")))
+  }, { once: true })
+  </script>
 
   <style>
     /* Стили для премиум-кнопки */
@@ -68,7 +145,7 @@
       cursor: not-allowed;
       transform: none;
     }
-    /* Стили для рекламного блока РСЯ */
+    /* Стили для рекламных блоков РСЯ */
     .rtb-ad-container {
       margin: 35px auto;
       text-align: center;
@@ -78,7 +155,35 @@
       align-items: center;
       min-height: 90px;
     }
+    .rtb-feed-container {
+      margin: 40px auto;
+      width: 100%;
+      max-width: 100%;
+    }
   </style>
+
+  <!-- ============================================================
+       СЧЕТЧИК ЯНДЕКС.МЕТРИКИ
+       ВНИМАНИЕ: замените XXXXXXXX на реальный номер счётчика!
+       Номер: РСЯ -> Реклама на сайтах -> ваш сайт -> Редактировать ->
+       Отчеты Метрики. Или metrika.yandex.ru -> настройки счётчика.
+       После замены этот блок начнёт работать автоматически.
+       ============================================================ -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],
+    k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(XXXXXXXX, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+    });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <!-- /Счетчик Яндекс.Метрики -->
 </head>
 <body>
 
@@ -526,6 +631,23 @@
 
     </section>
 
+    <!-- ========================================== -->
+    <!-- РЕКЛАМНЫЙ БЛОК РСЯ: R-A-20528951-18 (ЛЕНТА / FEED) -->
+    <!-- ========================================== -->
+    <div class="rtb-feed-container">
+      <!-- Yandex.RTB R-A-20528951-18 -->
+      <div id="yandex_rtb_R-A-20528951-18"></div>
+      <script>
+      window.yaContextCb.push(() => {
+          Ya.Context.AdvManager.render({
+              "blockId": "R-A-20528951-18",
+              "renderTo": "yandex_rtb_R-A-20528951-18",
+              "type": "feed"
+          })
+      })
+      </script>
+    </div>
+
     <!-- Блок: Форматы контента -->
     <section id="formats" class="section-block">
       <div class="block-header">
@@ -682,6 +804,7 @@
 
 </body>
 </html>
+
 
 
 
